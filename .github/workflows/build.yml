@@ -17,6 +17,13 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Confirm Gradle project is present
+        run: |
+          if [ ! -f build.gradle ] || [ ! -f settings.gradle ]; then
+            echo "::error::Project source has not been uploaded yet. Add the Project Divinity source archive contents to the repository root, then push again."
+            exit 1
+          fi
+
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
