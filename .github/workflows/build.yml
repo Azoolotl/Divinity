@@ -20,7 +20,7 @@ jobs:
       - name: Confirm Gradle project is present
         run: |
           if [ ! -f build.gradle ] || [ ! -f settings.gradle ]; then
-            echo "::error::Project source has not been uploaded yet. Add the Project Divinity source archive contents to the repository root, then push again."
+            echo "::error::Project source has not been uploaded yet. Add the Project Divinity source files to the repository root, then push again."
             exit 1
           fi
 
@@ -29,6 +29,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+
+      - name: Verify dependency-free core
+        run: bash scripts/verify-core.sh
 
       - name: Set up Gradle 9.2.1
         uses: gradle/actions/setup-gradle@v6
