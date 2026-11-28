@@ -17,10 +17,17 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Extract uploaded source archive
+        run: |
+          archive="ProjectDivinity-0.6.0-alpha.6-Source-Root.zip"
+          if [ -f "$archive" ]; then
+            unzip -o "$archive" -d .
+          fi
+
       - name: Confirm Gradle project is present
         run: |
           if [ ! -f build.gradle ] || [ ! -f settings.gradle ]; then
-            echo "::error::Project source has not been uploaded yet. Add the Project Divinity source files to the repository root, then push again."
+            echo "::error::Project source archive is missing or does not contain build.gradle and settings.gradle at its root."
             exit 1
           fi
 
