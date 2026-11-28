@@ -24,6 +24,12 @@ jobs:
             unzip -o "$archive" -d .
           fi
 
+      - name: Apply Minecraft 1.21.11 API compatibility fixes
+        run: |
+          base64 -d patches/1.21.11-api.patch.gz.b64 | gunzip > /tmp/project-divinity-1.21.11-api.patch
+          git apply --check /tmp/project-divinity-1.21.11-api.patch
+          git apply /tmp/project-divinity-1.21.11-api.patch
+
       - name: Confirm Gradle project is present
         run: |
           if [ ! -f build.gradle ] || [ ! -f settings.gradle ]; then
